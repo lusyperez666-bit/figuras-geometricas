@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09061a">
+<title>Laboratorio de códigos geométricos · El Rehilete</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="preload" href="Outfit-Regular.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="estacion.css">
+</head>
+<body>
+<main id="lab">
+  <header>
+    <img src="marca.svg" width="40" height="40" alt="">
+    <div class="titulo"><h1>Laboratorio de códigos geométricos</h1><p>Dibuja con tu dedo, elige figuras y transfórmalas.</p></div>
+    <div class="ambiente"><div id="ambientes" role="group" aria-label="Ambiente"></div><span class="rotulo">Ambiente</span></div>
+    <div class="herramientas">
+      <button id="completa" title="Pantalla completa" aria-label="Pantalla completa" data-icon="pantalla"><span>Pantalla completa</span></button>
+      <button id="sonido" title="Sonido" aria-label="Sonido" data-icon="sonido" aria-pressed="false"><span>Sonido</span></button>
+      <button id="estelas" aria-pressed="true" aria-label="Estelas" title="Estelas" data-icon="estelas"><span>Estelas</span></button>
+      <button id="mas" data-icon="ajustes" aria-expanded="false"><span id="mas-texto">Más controles</span></button>
+    </div>
+  </header>
+  <section class="panel biblioteca">
+    <h2 data-icon="forma">Elige tu figura</h2>
+    <p class="dedo" data-icon="lapiz">o dibújala con tu dedo</p>
+    <div id="grupos"><button data-grupo="0">Geometría</button><button data-grupo="1">Naturaleza</button></div>
+    <div id="figuras"></div>
+  </section>
+  <section id="mision" class="panel">
+    <div><h3 id="reto"></h3><p id="objetivo"></p></div>
+    <div class="marcas"><div id="puntos"></div><div><progress id="avance" max="100" aria-label="Avance de la misión"></progress><span id="porc"></span></div></div>
+    <button id="pista">Pista</button><button id="otra">Otra</button>
+  </section>
+  <section id="escena" aria-label="Tu patrón en vivo">
+    <div id="area">
+      <canvas id="disco" aria-label="Círculo de luz. Toca para colocar una figura o dibuja con el dedo."></canvas>
+      <canvas id="guia" aria-hidden="true"></canvas>
+      <p id="vivo" class="rotulo">Tu patrón en vivo</p>
+      <div id="edicion" hidden><span id="etiqueta"></span><button id="quitar" aria-label="Quitar figura">×</button><button id="tam" aria-label="Cambiar tamaño de figura">↗</button></div>
+      <div id="aviso" role="status" hidden></div>
+    </div>
+    <button id="cosmo" type="button" aria-label="Otro consejo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><span id="consejo"></span></button>
+    <div id="viaje" hidden>
+      <button id="salir" data-icon="volver">Salir</button>
+      <span id="indicacion"></span>
+      <div id="nivel" hidden><button id="bajar" aria-label="Bajar un nivel">−</button><span></span><button id="subir" aria-label="Subir un nivel">+</button></div>
+      <button id="centrar" hidden>Centrar</button>
+    </div>
+    <div id="puertas" class="panel">
+      <h2 data-icon="infinito">Explora el infinito</h2>
+      <button data-viaje="obra" data-icon="obra"><span>Mi obra<small>35 segundos</small></span></button>
+      <button data-viaje="cosmos" data-icon="cosmos"><span>Cosmos<small>mundo curvo</small></span></button>
+      <button data-viaje="fractal" data-icon="fractal"><span>Fractal<small>sin fin</small></span></button>
+      <button data-viaje="entrar" data-icon="entrar"><span>Entrar<small>hacia adentro</small></span></button>
+    </div>
+    <div id="cartel" hidden><h2></h2><p></p><span></span><div id="tiempo"></div></div>
+    <div id="proyeccion" hidden><button id="cerrarMuro">Mostrar controles</button></div>
+  </section>
+  <section class="panel reglas">
+    <h2 data-icon="giro">Transformaciones</h2>
+    <div id="simetrias"></div><div id="tarjetas"></div>
+    <div id="extras" hidden>
+      <label>Tamaño <output id="medida"></output><input type="range" min=".05" max="1" value=".16" step=".01" id="tamano"></label>
+      <div id="patrones"></div><button id="animacion" aria-pressed="true">Animación</button><button id="guias" aria-pressed="true">Guías</button>
+    </div>
+  </section>
+  <div id="lentes"><button id="giro" data-icon="giro" aria-pressed="false"><span id="giro-texto">Giro: Quieto</span></button></div>
+  <footer class="panel">
+    <section id="colores"><h3>Color de luz</h3></section>
+    <section id="paletas"><h3>Paletas de luz</h3></section>
+    <section id="pizarra" aria-live="polite"><div id="dibujo"></div><h3 id="tema"></h3><div id="cuenta"></div><p id="detalle"></p><small id="total"></small></section>
+    <section id="acciones"><h3>Acciones</h3>
+      <button id="deshacer" data-icon="deshacer">Deshacer</button><button id="limpiar" data-icon="limpiar">Limpiar</button>
+      <button id="sorpresa" data-icon="brillo">Sorpresa</button><button id="foto" data-icon="foto">Foto</button>
+    </section>
+    <button id="proyectar" data-icon="proyector">¡Proyectar!</button>
+  </footer>
+  <noscript>Activa JavaScript para dibujar y explorar el laboratorio.</noscript>
+</main>
+<script type="module" src="app.js"></script>
+<script src="pwa.js" defer></script>
+</body></html>

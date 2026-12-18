@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: figuras-geometricas
+    runtime: static
+    staticPublishPath: ./public
+    buildCommand: node verificar.mjs
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Cache-Control
+        value: no-cache
