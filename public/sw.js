@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'lab-geometrico-pwa-v5';
+const CACHE = 'lab-geometrico-pwa-v6';
 const ASSETS = ["/","/index.html","/app.js","/aprendizaje.js","/datos.js","/motor.js","/viajes.js","/construccion.js","/vista.js","/estacion.css","/marca.svg","/Outfit-Regular.ttf","/JetBrainsMono-Regular.ttf","/manifest.webmanifest","/pwa.js","/icon-180.png","/icon-192.png","/icon-512.png","/icon-maskable.png"];
 const PATHS = new Set(ASSETS);
 self.addEventListener('install', event => {
