@@ -11,13 +11,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="marca.svg" type="image/svg+xml">
 <link rel="preload" href="Outfit-Regular.ttf" as="font" crossorigin>
+<script src="vista.js"></script>
 <link rel="stylesheet" href="estacion.css">
 </head>
 <body>
 <main id="lab">
   <header>
     <img src="marca.svg" width="40" height="40" alt="">
-    <div class="titulo"><h1>Laboratorio de códigos geométricos</h1><p>Dibuja con tu dedo, elige figuras y transfórmalas.</p></div>
+    <div class="titulo"><p class="programa solo-avanzado">Programa 2 · Sala 1 · Tejiendo el cosmos</p><h1>Laboratorio de códigos geométricos</h1><p class="solo-sencillo">Dibuja con tu dedo, elige figuras y transfórmalas.</p><p class="solo-avanzado">Diseña figuras, descubre sus reglas matemáticas y crea patrones para mostrar en grande.</p></div>
     <div class="ambiente"><div id="ambientes" role="group" aria-label="Ambiente"></div><span class="rotulo">Ambiente</span></div>
     <div class="herramientas">
       <button id="completa" title="Pantalla completa" aria-label="Pantalla completa" data-icon="pantalla"><span>Pantalla completa</span></button>
@@ -25,6 +26,8 @@
       <button id="estelas" aria-pressed="true" aria-label="Estelas" title="Estelas" data-icon="estelas"><span>Estelas</span></button>
       <button id="mas" data-icon="ajustes" aria-expanded="false"><span id="mas-texto">Más controles</span></button>
     </div>
+    <button id="sencillo" class="solo-avanzado" type="button">Modo sencillo</button>
+    <div id="giros" class="solo-avanzado" role="group" aria-label="Giro del patrón"><button type="button" data-giro="0">Quieto</button><button type="button" data-giro="1">Gira lento</button><button type="button" data-giro="2">Gira rápido</button></div>
   </header>
   <section class="panel biblioteca">
     <h2 data-icon="forma">Elige tu figura</h2>
@@ -44,6 +47,7 @@
       <p id="vivo" class="rotulo">Tu patrón en vivo</p>
       <div id="edicion" hidden><span id="etiqueta"></span><button id="quitar" aria-label="Quitar figura">×</button><button id="tam" aria-label="Cambiar tamaño de figura">↗</button></div>
       <div id="aviso" role="status" hidden></div>
+      <p id="pista-x" class="solo-avanzado">Dibuja en el disco con el dedo o toca para poner figuras · toca afuera: sale una sorpresa</p>
     </div>
     <button id="cosmo" type="button" aria-label="Otro consejo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><span id="consejo"></span></button>
     <div id="viaje" hidden>
@@ -60,7 +64,7 @@
       <button data-viaje="entrar" data-icon="entrar"><span>Entrar<small>hacia adentro</small></span></button>
     </div>
     <div id="cartel" hidden><h2></h2><p></p><span></span><div id="tiempo"></div></div>
-    <div id="proyeccion" hidden><button id="cerrarMuro">Mostrar controles</button></div>
+    <div id="proyeccion" hidden><div id="leyenda"><b></b><span></span></div><button id="cerrarMuro">Mostrar controles</button></div>
   </section>
   <section class="panel reglas">
     <h2 data-icon="giro">Transformaciones</h2>
@@ -81,6 +85,37 @@
     </section>
     <button id="proyectar" data-icon="proyector">¡Proyectar!</button>
   </footer>
+  <!-- «Más controles»: la pantalla del explorador de la versión de Python -->
+  <section id="x-figuras" class="panel x solo-avanzado">
+    <div class="x-titulo"><h2 data-icon="forma">Elige tu figura</h2><span id="x-nombre"></span></div>
+    <div class="x-grupos"><button type="button" data-grupo="0">Geometría</button><button type="button" data-grupo="1">Naturaleza</button></div>
+    <div id="x-lista"></div>
+    <h3 class="x-seccion">Color de luz</h3><div id="x-colores"></div>
+    <h3 class="x-seccion">Paletas de luz</h3><div id="x-paletas"></div>
+    <div class="x-tamano"><span class="rotulo">Tamaño</span><button type="button" id="x-menos" aria-label="Más chica">−</button><input type="range" id="x-tam" aria-label="Tamaño" step="0.01"><button type="button" id="x-mas" aria-label="Más grande">+</button></div>
+  </section>
+  <section id="x-reglas" class="panel x solo-avanzado">
+    <div class="x-titulo"><h2 data-icon="giro">Transformaciones</h2><span id="x-copias"></span></div>
+    <div id="x-tarjetas"></div>
+  </section>
+  <footer id="x-consola" class="panel x solo-avanzado">
+    <section id="x-patrones"><h3 class="x-seccion">Patrones para empezar</h3><div id="x-muestras"></div></section>
+    <section id="x-pizarra" aria-live="polite">
+      <canvas id="x-construccion" aria-hidden="true"></canvas>
+      <div class="x-texto">
+        <p class="x-formula"><span id="x-fig"></span><b id="x-ecuacion"></b><small id="x-lectura"></small></p>
+        <div class="x-cuenta"><span id="x-giro"></span><button type="button" id="x-cerrar"></button><span id="x-cierra" class="rotulo">La vuelta cierra</span></div>
+        <div id="x-explica"><p id="x-frase"></p><div id="x-reto" hidden><p id="x-reto-titulo"></p><button type="button" id="x-pista">Pista</button><button type="button" id="x-otro">Otro reto</button></div></div>
+        <small id="x-resumen"></small>
+      </div>
+    </section>
+    <section id="x-acciones">
+      <div><button type="button" id="x-deshacer">Deshacer</button><button type="button" id="x-limpiar">Limpiar</button><button type="button" id="x-guardar" class="principal">Guardar imagen</button></div>
+      <div><button type="button" id="x-guias" aria-pressed="true">Guías</button><button type="button" id="x-estelas" aria-pressed="true">Estelas</button><button type="button" id="x-completa" aria-pressed="false">Pantalla completa</button></div>
+      <div><button type="button" id="x-ocultar">Ocultar</button><button type="button" id="x-retos" aria-pressed="false">Retos</button><button type="button" id="x-sonido" aria-pressed="false">Sonido</button><button type="button" id="x-camara" aria-pressed="false">Cámara</button></div>
+    </section>
+  </footer>
+  <video id="camara" playsinline muted hidden></video>
   <noscript>Activa JavaScript para dibujar y explorar el laboratorio.</noscript>
 </main>
 <script type="module" src="app.js"></script>

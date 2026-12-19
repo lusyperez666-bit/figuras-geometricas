@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'lab-geometrico-pwa-v2';
-const ASSETS = ["/","/index.html","/app.js","/aprendizaje.js","/datos.js","/motor.js","/viajes.js","/estacion.css","/marca.svg","/Outfit-Regular.ttf","/JetBrainsMono-Regular.ttf","/manifest.webmanifest","/pwa.js","/icon-180.png","/icon-192.png","/icon-512.png","/icon-maskable.png"];
+const CACHE = 'lab-geometrico-pwa-v5';
+const ASSETS = ["/","/index.html","/app.js","/aprendizaje.js","/datos.js","/motor.js","/viajes.js","/construccion.js","/vista.js","/estacion.css","/marca.svg","/Outfit-Regular.ttf","/JetBrainsMono-Regular.ttf","/manifest.webmanifest","/pwa.js","/icon-180.png","/icon-192.png","/icon-512.png","/icon-maskable.png"];
 const PATHS = new Set(ASSETS);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(path, {cache:'reload'})))));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request);
+      const response = await fetch(url.href, {cache: 'no-cache', credentials: 'same-origin'});   // siempre revisa si hay una versión nueva
       if (response.ok && response.type === 'basic') {
         try { await cache.put(url.pathname, response.clone()); } catch (_) {}
       }

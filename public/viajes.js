@@ -517,6 +517,18 @@ export function zoomFractal(S) {
   return { giro, aumento };
 }
 
+// Los números del fractal para las pizarras (geometria.py · textos_del_fractal).
+export function datosDelFractal(S) {
+  const sis = sistema(S), c = regla(S), n = sis.mapas.length;
+  return { n, razon: sis.razon, escala: c.escala, espejo: c.espejo, copias: c.espejo ? n / 2 : n };
+}
+
+// La loseta del cosmos para un patrón de n copias (cosmos.py · mosaico).
+export function mosaicoDe(n) {
+  const { p, q } = loseta(n);
+  return { p, q };
+}
+
 // Se estampa el nivel anterior completo, nunca una lista de n^nivel objetos.
 // Con 48 mapas y cinco niveles bastan 240 estampas. El patrón principal
 // conserva la animación y las capas pequeñas permanecen nítidas y estables.
@@ -646,14 +658,14 @@ function entrar(ctx, S, t, op) {
   if (op.fractal) return entrarFractal(ctx, S, t, op);
   const c = regla(S), propia = Math.abs(c.escala - 1) > 1e-8;
   const e = propia ? c.escala : .8;
-  const m = suave(avance(S, op, 1, 9, 1.1)), pasos = limitar(op.pasos || 0, 0, 16);
+  const m = suave(avance(S, op, 1, 9, 1.1)), pasos = limitar(op.pasos || 0, 0, 20);
   const aumento = e ** -pasos, giro = op.cima > 0 ?
     corto(op.cima * c.angulo) * pasos / op.cima : c.angulo * pasos;
   const escala = propia ? e : 1 + (e - 1) * m;
   const alcance = Math.max(.05, ...S.semillas.map(s => Math.hypot(s.x, s.y) + s.tamano));
   const cola = Math.log(Math.max(1, e < 1 ? alcance * op.radio / 4 : 2 / alcance)) / Math.abs(Math.log(e));
   const limite = Math.min(160, Math.floor(3000 / (S.semillas.length * (c.espejo ? 2 : 1))));
-  const cantidad = Math.max(c.n, Math.min(limite, Math.ceil(16 + cola) + 1));
+  const cantidad = Math.max(c.n, Math.min(limite, Math.ceil(20 + cola) + 1));
   const visibles = c.n + m * (cantidad - c.n);
   const seguir = protagonistas(S.semillas);
   const dibujo = {
